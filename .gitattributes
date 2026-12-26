@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Preserve csv.writer CRLF and Matplotlib path whitespace for byte-level checks.
+*.csv -text whitespace=cr-at-eol
+*.png binary
+*.svg text eol=lf whitespace=-blank-at-eol linguist-generated=true

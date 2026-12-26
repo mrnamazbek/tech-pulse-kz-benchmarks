@@ -1,0 +1,68 @@
+namespace ledger
+
+// A packed order: low 8 bits are the customer, remaining bits are cents.
+priv fn orders(n: u64) -> Vec<u64> {
+    let rows: Vec<u64> = Vec.with_capacity(n)
+    let state: u64 = 12345
+    for _ in 0..n {
+        state = (state * 48271) % 2147483647
+        rows.push(state)
+    }
+    rows
+}
+
+priv fn total(rows: [u64]) -> u64 {
+    let sum: u64 = 0
+    for i in 0..rows.len() {
+        let cents = rows[i] / 256
+        if cents >= 4194304 {
+            sum += cents
+        }
+    }
+    sum
+}
+
+priv fn grouped(rows: [u64]) -> Vec<u64> {
+    let sums: Vec<u64> = Vec.filled(256, 0)
+    for i in 0..rows.len() {
+        let row = rows[i]
+        sums[row % 256] += row / 256
+    }
+    sums
+}
+
+pub fn main() needs { std.sys.Stdio, std.sys.Clock } fails { std.sys.IoError } {
+    let rows = orders(10000000)
+    for k in 0..12 {
+        let start = std.sys.Clock.now()
+        let sum = total(rows.view_of())
+        let middle = std.sys.Clock.now()
+        let groups = grouped(rows.view_of())
+        let end = std.sys.Clock.now()
+        let out = "$k ${middle - start} ${end - middle} $sum"
+        for i in 0..groups.len() {
+            out.push(" ${groups[i]}")
+        }
+        std.sys.Stdio.write_out("$out\n")?
+    }
+}
+
+test "empty input" {
+    let empty = orders(0)
+    assert total(empty.view_of()) == 0
+    assert grouped(empty.view_of()) == Vec.filled(256, 0)
+}
+
+test "orders include the threshold" {
+    let rows: Vec<u64> = [0, 1073741823, 1073741824, 1073742080]
+    assert total(rows.view_of()) == 8388609
+}
+
+test "duplicate orders and boundary customers" {
+    let rows: Vec<u64> = [256, 511, 511, 768, 258]
+    let sums = grouped(rows.view_of())
+    assert sums.len() == 256
+    assert sums[0] == 4
+    assert sums[255] == 2
+    assert sums[2] == 1
+}

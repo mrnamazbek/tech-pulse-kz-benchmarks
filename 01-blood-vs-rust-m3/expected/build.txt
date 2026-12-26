@@ -1,0 +1,12 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: aarch64-apple-darwin
+release: 1.100.1
+LLVM version: 23.1.5
+blood 0.0.23 (#d1b78d0b, store vintage #ce5d0f30)
+ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0
+ok: check
+ok: 0 lint findings
+ok: built ledger.main -> ../../work/blood

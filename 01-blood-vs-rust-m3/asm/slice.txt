@@ -1,0 +1,28 @@
+100000b9c:     	b	0x100000ba8 <__RNvCs86I4N659HxT_6m3_job4main+0x108>
+100000ba0:     	subs	x10, x10, #0x8
+100000ba4:     	b.eq	0x100000bc4 <__RNvCs86I4N659HxT_6m3_job4main+0x124>
+100000ba8:     	ldr	x11, [x9], #0x8
+100000bac:     	lsr	x12, x11, #30
+100000bb0:     	cbz	x12, 0x100000ba0 <__RNvCs86I4N659HxT_6m3_job4main+0x100>
+100000bb4:     	adds	x8, x8, x11, lsr #8
+100000bb8:     	b.hs	0x100000e44 <__RNvCs86I4N659HxT_6m3_job4main+0x3a4>
+100000bbc:     	str	x8, [sp, #0x20]
+100000bc0:     	b	0x100000ba0 <__RNvCs86I4N659HxT_6m3_job4main+0x100>
+100000bc4:     	str	x8, [sp, #0x50]
+
+100000bf4:     	str	x26, [sp, #0x50]
+100000bf8:     	ldr	x8, [sp, #0x50]
+100000bfc:     	ldr	x9, [x8, #0x10]
+100000c00:     	cbz	x9, 0x100000c2c <__RNvCs86I4N659HxT_6m3_job4main+0x18c>
+100000c04:     	ldr	x8, [x8, #0x8]
+100000c08:     	lsl	x9, x9, #3
+100000c0c:     	ldr	x11, [x8], #0x8
+100000c10:     	and	x10, x11, #0xff
+100000c14:     	ldr	x12, [x0, x10, lsl #3]
+100000c18:     	adds	x11, x12, x11, lsr #8
+100000c1c:     	b.hs	0x100000dec <__RNvCs86I4N659HxT_6m3_job4main+0x34c>
+100000c20:     	str	x11, [x0, x10, lsl #3]
+100000c24:     	subs	x9, x9, #0x8
+100000c28:     	b.ne	0x100000c0c <__RNvCs86I4N659HxT_6m3_job4main+0x16c>
+100000c2c:     	add	x8, sp, #0x28
+100000c30:     	str	x8, [sp, #0x50]
